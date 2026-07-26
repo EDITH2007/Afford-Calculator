@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 24% 6.3%; /* #0B0D12 */
+    --foreground: 210 20% 98%;
+    
+    --card: 220 24% 8%;
+    --card-foreground: 210 20% 98%;
+    
+    --popover: 220 24% 6.3%;
+    --popover-foreground: 210 20% 98%;
+    
+    --primary: 250 78% 63%; /* #6C5CE7 */
+    --primary-foreground: 210 20% 98%;
+    
+    --secondary: 220 24% 12%;
+    --secondary-foreground: 210 20% 98%;
+    
+    --muted: 220 15% 15%;
+    --muted-foreground: 220 10% 76%;
+    
+    --accent: 250 78% 63%;
+    --accent-foreground: 210 20% 98%;
+    
+    --destructive: 354 100% 65%; /* #FF4D5E */
+    --destructive-foreground: 210 20% 98%;
+    
+    --border: 220 20% 12%;
+    --input: 220 20% 12%;
+    --ring: 250 78% 63%;
+    
+    --radius: 0.75rem;
+    --glow: rgba(108, 92, 231, 0.4); /* Violet-blue accent */
+
+    --font-display: "Playfair Display", serif;
+    --font-grotesk: "Outfit", sans-serif;
+  }
+}
+
+body {
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: var(--font-grotesk), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+/* Base Headings Typography */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* Glassmorphism panels (1px border at 8% white opacity and subtle blur) */
+.glass-panel {
+  background: rgba(15, 17, 24, 0.65);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
+}
+
+.glass-panel-glow {
+  background: rgba(15, 17, 24, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(108, 92, 231, 0.2);
+  box-shadow: 0 8px 32px 0 rgba(108, 92, 231, 0.15);
+}
+
+/* Background Texture & Animation */
+.bg-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.018'/%3E%3C/svg%3E");
+}
+
+@keyframes gradient-bg {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.animated-bg {
+  background: linear-gradient(-45deg, #0b0d12, #111420, #0c0e18, #0b0d12);
+  background-size: 400% 400%;
+  animation: gradient-bg 25s ease infinite;
+}
+
+/* Text gradients matching Phase 3 specs (mapped to old classnames for seamless integration) */
+.text-gradient-gold,
+.text-gradient-caution {
+  background: linear-gradient(135deg, #FFB020 0%, #FF7A00 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-purple,
+.text-gradient-neutral {
+  background: linear-gradient(135deg, #6C5CE7 0%, #4834D4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-rose,
+.text-gradient-danger {
+  background: linear-gradient(135deg, #FF4D5E 0%, #C81E3A 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-emerald,
+.text-gradient-guiltfree {
+  background: linear-gradient(135deg, #22E5A0 0%, #0FBF7F 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Hide scrollbar but keep functionality */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
